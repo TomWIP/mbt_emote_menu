@@ -4,25 +4,26 @@ MBT = MBT or {}
 -- [ SECTION 1: GLOBAL SETTINGS ] --
 -------------------------------------------------------------------------------
 
-MBT.Language = 'en'  -- 'en' | 'it' | 'es' | 'fr' | 'de' | 'pt' (see locales/)
+MBT.Language = 'fr'  -- 'en' | 'it' | 'es' | 'fr' | 'de' | 'pt' (see locales/)
 MBT.Debug    = false -- Enable debug logs in the console
 
 -- rpemotes resource name. Leave nil for auto-detection (rpemotes-reborn,
 -- rpemotes, rp-emotes). Set a name only if you run a renamed fork.
-MBT.RpemotesResource = nil
+MBT.RpemotesResource = 'rpemotes-reborn'
 
 -------------------------------------------------------------------------------
 -- [ SECTION 2: MENU SETTINGS ] --
 -------------------------------------------------------------------------------
 
 MBT.Menu = {
-    Keybind            = 'F4',         -- Key to open/close the menu
+    Keybind            = 'F3',         -- Key to open/close the menu
     Command            = 'mbt_emotes', -- Chat command alternative (/mbt_emotes)
     Layout             = 'cinematic',  -- 'default' or 'cinematic'
     Position           = 'right',      -- Panel side: 'left' or 'right'
     CloseOnPlay        = true,         -- Close the menu when an emote starts
     RememberState      = true,         -- Keep scroll/tab/filters between opens (resets on ESC/X)
     Watermark          = true,         -- Show the 'MBT' watermark
+    Brand              = 'Dop*ness RP', -- Server branding shown in the header
     OverrideNativeMenu = true,         -- Replace rpemotes' own NativeUI menu with this one
 }
 
@@ -145,8 +146,8 @@ MBT.RpText = {
     -- clashing with another /me system), 'range' = visibility in meters,
     -- 'label' = pill tag, 'color' = tag accent (hex, no '#').
     Channels = {
-        { id = 'me', command = 'me', label = 'ME', range = 16.0, color = '00e676' },
-        { id = 'do', command = 'do', label = 'DO', range = 16.0, color = '7fa8c9' },
+        { id = 'me', command = 'me', label = 'ME', range = 16.0, color = 'b43333' },
+        { id = 'do', command = 'do', label = 'DO', range = 16.0, color = 'f6f7f8' },
         -- Uncomment to add a /med channel:
         -- { id = 'med', command = 'med', label = 'MED', range = 24.0, color = 'e0654f' },
     },
@@ -186,12 +187,12 @@ MBT.BannedEmotes = {
 
 -- Menu colors, sent to the UI at startup. Hex without '#'.
 MBT.Theme = {
-    Accent     = '00e676', -- Brand green
-    Background = '0C0E14', -- Background
-    Card       = '141720', -- Card / panel
-    Text       = 'E8E8EE', -- Primary text
-    SubText    = '6B7280', -- Secondary text
-    Border     = '1A1D26', -- Borders
+    Accent     = 'b43333', -- Server red accent
+    Background = '0d0f12', -- Anthracite background
+    Card       = '181b1f', -- Card / panel
+    Text       = 'f6f7f8', -- Primary text
+    SubText    = 'a7acb3', -- Secondary text
+    Border     = 'ffffff', -- Borders (used with alpha in the UI)
 }
 
 -------------------------------------------------------------------------------
@@ -229,24 +230,12 @@ MBT.JobPermissions = {
 -- Notification handler. Uncomment the preset for your framework.
 MBT.Notification = function(data)
     -- Preset for ox_lib
-    -- exports.ox_lib:notify({
-    --     title = data.title or 'MBT Emotes',
-    --     description = data.description,
-    --     type = data.type or 'info',
-    --     duration = data.duration or 4000
-    -- })
+    exports.ox_lib:notify({
+        title = data.title or 'MBT Emotes',
+        description = data.description,
+        type = data.type or 'info',
+        duration = data.duration or 4000
+    })
 
-    -- Default GTA Notification
-    -- BeginTextCommandThefeedPost('STRING')
-    -- AddTextComponentSubstringPlayerName(data.description or data.title or 'Notification')
-    -- EndTextCommandThefeedPostTicker(false, true)
-
-    -- Preset for ESX Standard
-    -- ESX.ShowNotification(data.description or data.text)
-
-    -- Preset for QBCore Standard
-    -- QBCore.Functions.Notify(data.description or data.text, 'primary')
-
-    -- Preset for QBox (qbx_core)
-    -- exports.qbx_core:Notify(data.description or data.text, 'info', data.duration or 4000)
+    -- Default GTA / ESX / QB / QBox presets intentionally left commented below.
 end

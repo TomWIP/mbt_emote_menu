@@ -18,6 +18,7 @@ shared_scripts {
     'modules/locales.lua',
     'locales/*.lua',
     'config.lua',
+    'translations/*.lua',
 }
 
 server_scripts {

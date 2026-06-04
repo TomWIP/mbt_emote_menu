@@ -190,6 +190,7 @@ local function BuildMenuConfig()
     return {
         layout        = MBT.Menu.Layout or 'default',
         position      = MBT.Menu.Position,
+        brand         = MBT.Menu.Brand or 'MBT',
         watermark     = MBT.Menu.Watermark,
         rememberState = MBT.Menu.RememberState,
         debug         = MBT.Debug or false,
@@ -464,9 +465,9 @@ RegisterCommand(MBT.Menu.Command, function()
     Core.ToggleMenu()
 end, false)
 
-if not MBT.Menu.OverrideNativeMenu then
-    RegisterKeyMapping(MBT.Menu.Command, 'MBT Emote Menu', 'keyboard', MBT.Menu.Keybind)
-end
+-- Always expose the MBT menu through its own keybind, even when we override
+-- rpemotes' native menu. This keeps the configured default key available.
+RegisterKeyMapping(MBT.Menu.Command, 'MBT Emote Menu', 'keyboard', MBT.Menu.Keybind)
 
 -------------------------------------------------------------------------------
 -- [ QUICK BIND (NUM1-NUM6) ] --

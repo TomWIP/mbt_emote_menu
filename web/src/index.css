@@ -26,41 +26,41 @@ body {
 
 /* ─── CSS Variables (overridden by config.lua theme) ────────────────────── */
 :root {
-  --mbt-accent:        #00E676;
+  --mbt-accent:        #B43333;
   /* RGB triplet for use in rgba(var(--mbt-accent-rgb), <a>). Single source of
      truth for accent glows/tints so a future accent shift propagates cleanly
      instead of fanning out hardcoded literals. */
-  --mbt-accent-rgb:    0, 230, 118;
-  --mbt-accent-strong: #00C66B; /* Slightly darkened for hover-on-fill states */
-  --mbt-accent-g:      linear-gradient(135deg, #00E676 0%, #00B159 100%);
-  --mbt-accent-glow:   rgba(0, 230, 118, 0.25);
-  --mbt-accent-soft:   rgba(0, 230, 118, 0.08);
-  --mbt-bg: #0C0E14;
-  --mbt-bg-glass: rgba(12, 14, 22, 0.95); /* Increased opacity for readability */
-  --mbt-card: rgba(20, 23, 32, 0.75);
-  --mbt-text: #E8E8EE;
-  --mbt-subtext: #6B7280;
-  --mbt-border: rgba(255, 255, 255, 0.05);
-  --mbt-border-hover: rgba(255, 255, 255, 0.09);
+  --mbt-accent-rgb:    180, 51, 51;
+  --mbt-accent-strong: #CF2435; /* Slightly darkened for hover-on-fill states */
+  --mbt-accent-g:      linear-gradient(135deg, #B43333 0%, #7E1F27 100%);
+  --mbt-accent-glow:   rgba(180, 51, 51, 0.25);
+  --mbt-accent-soft:   rgba(180, 51, 51, 0.08);
+  --mbt-bg: #0D0F12;
+  --mbt-bg-glass: rgba(13, 15, 18, 0.95); /* Increased opacity for readability */
+  --mbt-card: rgba(24, 27, 31, 0.78);
+  --mbt-text: #F6F7F8;
+  --mbt-subtext: #A7ACB3;
+  --mbt-border: rgba(255, 255, 255, 0.09);
+  --mbt-border-hover: rgba(255, 255, 255, 0.15);
   --mbt-danger:   #EF4444;
-  --mbt-success:  #22c55e;
-  --mbt-warning:  #fb8c00;
-  --mbt-info:     #60A5FA;
+  --mbt-success:  #F6F7F8;
+  --mbt-warning:  #D7DCE2;
+  --mbt-info:     #C8CDD4;
 
   /* ─── Category palette — shared design system. */
-  --mbt-cat-shared:  #fb7158;
+  --mbt-cat-shared:  #D45B5B;
 
   /* ─── Text ladder — fixed values, tuned for legibility on compressed
      video (YouTube / Discord). Never put functional text on --mbt-text-faint. */
-  --mbt-text-hi:    #F2F0EA;
-  --mbt-text-mid:   #BFBDB4;
-  --mbt-text-lo:    #8C8A82;
-  --mbt-text-faint: #6A6962;
+  --mbt-text-hi:    #F6F7F8;
+  --mbt-text-mid:   #D6DBE0;
+  --mbt-text-lo:    #A7ACB3;
+  --mbt-text-faint: #7B828C;
 
   /* ─── Surface + edge ladder (shell-agnostic) ─── */
-  --mbt-surface-1: #0B100E;
-  --mbt-surface-2: #121814;
-  --mbt-surface-3: #1A221E;
+  --mbt-surface-1: #0D0F12;
+  --mbt-surface-2: #16191C;
+  --mbt-surface-3: #1E2227;
   --mbt-edge-hi:   rgba(255, 255, 255, 0.10);
   --mbt-edge:      rgba(255, 255, 255, 0.055);
   --mbt-edge-lo:   rgba(255, 255, 255, 0.03);
@@ -149,7 +149,7 @@ body {
   color: var(--mbt-subtext);
   background:
     radial-gradient(120% 52% at 50% 0%, rgba(var(--mbt-accent-rgb), 0.055), transparent 62%),
-    linear-gradient(180deg, #121814 0%, #0C100E 52%, #090C0A 100%);
+    linear-gradient(180deg, #16191C 0%, #111417 52%, #0D0F12 100%);
   border: 1px solid rgba(255, 255, 255, 0.085);
   border-radius: 18px;
   overflow: visible; /* Changed to allow grid children to be calculated correctly */
@@ -248,9 +248,13 @@ body {
 /* "MBT" — solid accent wordmark with a soft glow (matches the v7
    mockup; no background-clip text trick). */
 .mbt-logo {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  white-space: nowrap;
   font-size: 15px;
   font-weight: 700;
-  letter-spacing: 1.6px;
+  letter-spacing: 0.08em;
   color: var(--mbt-accent);
   text-shadow: 0 0 14px rgba(var(--mbt-accent-rgb), 0.35);
 }
@@ -1367,7 +1371,7 @@ body {
   bottom: 70px;
   left: 16px;
   right: 16px;
-  background: linear-gradient(180deg, #141a16, #0c100d);
+  background: linear-gradient(180deg, #1A1D21, #111417);
   border: 1px solid var(--mbt-edge-hi);
   border-radius: 14px;
   overflow: hidden;
@@ -2397,7 +2401,7 @@ body {
   position: absolute;
   right: calc(100% + 15px); /* Positioned to the left of the menu with 15px gap */
   width: 264px;
-  background: linear-gradient(180deg, #141a16, #0c100d);
+  background: linear-gradient(180deg, #1A1D21, #111417);
   border: 1px solid var(--mbt-edge-hi);
   border-radius: 13px;
   overflow: hidden;
@@ -2733,7 +2737,7 @@ body {
 
 .mbt-quickbind__slot--filled .mbt-quickbind__key {
   color: var(--mbt-accent);
-  background: linear-gradient(180deg, #15211a, #0f1813);
+  background: linear-gradient(180deg, #2A1717, #170D0D);
   border-color: rgba(var(--mbt-accent-rgb), 0.42);
   box-shadow:
     inset 0 2px 5px rgba(0, 0, 0, 0.6),
@@ -2956,7 +2960,7 @@ body {
   border-radius: 16px;
   background:
     radial-gradient(120% 60% at 50% 0%, rgba(var(--mbt-accent-rgb), 0.06), transparent 64%),
-    linear-gradient(180deg, var(--mbt-surface-2) 0%, #0C100E 55%, #090C0A 100%);
+    linear-gradient(180deg, var(--mbt-surface-2) 0%, #111417 55%, #0D0F12 100%);
   border: 1px solid var(--mbt-edge-hi);
   box-shadow:
     0 30px 70px rgba(0, 0, 0, 0.66),
@@ -3403,7 +3407,7 @@ body {
   border-radius: var(--mbt-radius-pill);
   background:
     radial-gradient(110% 200% at 0% 0%, rgba(var(--mbt-accent-rgb), 0.10), transparent 60%),
-    linear-gradient(180deg, #161d18, #0d120f);
+    linear-gradient(180deg, #1A1D21, #101316);
   border: 1px solid rgba(var(--mbt-accent-rgb), 0.22);
   box-shadow:
     0 14px 30px rgba(0, 0, 0, 0.5),
@@ -3452,7 +3456,7 @@ body {
   border-radius: 11px;
   background:
     radial-gradient(110% 200% at 0% 0%, rgba(var(--mbt-accent-rgb), 0.10), transparent 60%),
-    linear-gradient(180deg, #161d18, #0d120f);
+    linear-gradient(180deg, #1A1D21, #101316);
   border: 1px solid rgba(var(--mbt-accent-rgb), 0.22);
   box-shadow:
     0 14px 30px rgba(0, 0, 0, 0.5),
@@ -3605,7 +3609,7 @@ body {
   gap: 8px;
   padding: 8px 10px;
   border-radius: 10px;
-  background: linear-gradient(180deg, #1b231d, #10150f);
+  background: linear-gradient(180deg, #20242A, #12161A);
   border: 1px solid var(--mbt-edge-hi);
   box-shadow:
     0 14px 30px rgba(0, 0, 0, 0.55),
@@ -3647,7 +3651,7 @@ body {
   bottom: -5px;
   width: 10px;
   height: 10px;
-  background: #10150f;
+  background: #12161A;
   border-right: 1px solid var(--mbt-edge-hi);
   border-bottom: 1px solid var(--mbt-edge-hi);
   transform: translateX(-50%) rotate(45deg);
@@ -3785,7 +3789,7 @@ body {
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: var(--mbt-rptext-accent, #7fa8c9);
+  color: var(--mbt-rptext-accent, #f6f7f8);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -3797,8 +3801,8 @@ body {
 
 /* Per-channel accent fallback — used only when a channel has no `color`
    in config. Tuned to the MBT palette (brand green for /me). */
-.mbt-rptext--me  { --mbt-rptext-accent: #00e676; }
-.mbt-rptext--do  { --mbt-rptext-accent: #7fa8c9; }
+.mbt-rptext--me  { --mbt-rptext-accent: #b43333; }
+.mbt-rptext--do  { --mbt-rptext-accent: #f6f7f8; }
 .mbt-rptext--med { --mbt-rptext-accent: #e0654f; }
 
 /* ── Nearby Section ──────────────────────────────────────────
@@ -4012,7 +4016,7 @@ body {
   pointer-events: none;
   background:
     radial-gradient(120% 200% at 50% 0%, rgba(var(--mbt-accent-rgb), 0.07), transparent 62%),
-    linear-gradient(180deg, var(--mbt-surface-2), #0d120f);
+    linear-gradient(180deg, var(--mbt-surface-2), #101316);
   border: 1px solid var(--mbt-edge-hi);
   border-radius: var(--mbt-radius);
   box-shadow:
@@ -4090,7 +4094,7 @@ body {
 /* Confirm hint — accent-tinted keycap + label */
 .mbt-placement__hint--confirm .mbt-placement__kbd {
   color: var(--mbt-accent);
-  background: linear-gradient(180deg, #15211a, #0f1813);
+  background: linear-gradient(180deg, #2A1717, #170D0D);
   border-color: rgba(var(--mbt-accent-rgb), 0.42);
   box-shadow:
     0 2px 0 rgba(0, 0, 0, 0.6),

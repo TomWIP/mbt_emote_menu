@@ -34,10 +34,58 @@ end
 local function FormatEmoteName(name)
     if not name then return '' end
     local clean = name:gsub('<[^>]+>', '')
+    clean = clean:gsub('[_%-/]+', ' ')
     clean = clean:gsub('(%l)(%u)', '%1 %2')
     clean = clean:gsub('(%a)(%d)', '%1 %2')
+    clean = clean:gsub('(%d)(%a)', '%1 %2')
     clean = clean:sub(1, 1):upper() .. clean:sub(2)
     return clean
+end
+
+local function NormalizeLookupKey(value)
+    value = tostring(value or ''):lower()
+    value = value:gsub('<[^>]+>', '')
+    value = value:gsub('&', ' and ')
+    value = value:gsub('[%s%p_%-/]+', '')
+    return value
+end
+
+local function TranslateEmoteLabel(label, emoteName)
+    local cfg = MBT.EmoteLocalization
+    if not cfg or cfg.Enabled == false or MBT.Language ~= 'fr' then
+        return label
+    end
+
+    local exact = cfg.Exact or {}
+    local words = cfg.Words or {}
+    local source = FormatEmoteName(label or emoteName or '')
+    if source == '' then return source end
+
+    local exactHit = exact[NormalizeLookupKey(source)] or exact[NormalizeLookupKey(emoteName)]
+    if exactHit and exactHit ~= '' then
+        return exactHit
+    end
+
+    local translated = source:gsub('%S+', function(token)
+        local lead, core, tail = token:match('^(%W*)([%w]+)(%W*)$')
+        if not core then return token end
+
+        local replacement = words[core:lower()]
+        if not replacement then
+            return token
+        end
+
+        if core:match('^%u') then
+            replacement = replacement:gsub('(%a)([%w_]*)', function(first, rest)
+                return first:upper() .. rest
+            end, 1)
+        end
+
+        return lead .. replacement .. tail
+    end)
+
+    translated = translated:gsub('%s+', ' '):gsub('^%s+', ''):gsub('%s+$', '')
+    return translated ~= '' and translated or source
 end
 
 local function BuildSandbox()
@@ -212,7 +260,7 @@ local function LoadAnimationList()
                         if opts.PropTextureVariations then
                             variations = {}
                             for _, v in ipairs(opts.PropTextureVariations) do
-                                local cleanName = (v.Name or ''):gsub('<[^>]+>', ''):gsub('%s+$', '')
+                                local cleanName = TranslateEmoteLabel((v.Name or ''):gsub('<[^>]+>', ''):gsub('%s+$', ''), v.Name or '')
                                 variations[#variations + 1] = { name = cleanName, value = v.Value }
                             end
                         end
@@ -249,7 +297,7 @@ local function LoadAnimationList()
 
                 catalog[#catalog + 1] = {
                     name       = emoteName,
-                    label      = label or FormatEmoteName(emoteName),
+                    label      = TranslateEmoteLabel(label or FormatEmoteName(emoteName), emoteName),
                     category   = category,
                     hasProp    = hasProp,
                     isShared   = isShared,
@@ -282,7 +330,7 @@ local function LoadAnimationList()
             if type(e) == 'table' and type(e.id) == 'string' and type(e.char) == 'string' then
                 catalog[#catalog + 1] = {
                     name     = e.id,
-                    label    = e.label or FormatEmoteName(e.id),
+                    label    = TranslateEmoteLabel(e.label or FormatEmoteName(e.id), e.id),
                     category = 'Emojis',
                     isEmoji  = true,
                     emoji    = e.char,

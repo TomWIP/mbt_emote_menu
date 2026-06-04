@@ -2,7 +2,7 @@ RegisterLocale('fr', {
     -- Menu
     ['cannot_open_menu']    = 'Impossible d\'ouvrir le menu d\'emotes maintenant',
     ['loading_emotes']      = 'Chargement des emotes, patientez...',
-    ['menu_title']          = 'Menu Emotes',
+    ['menu_title']          = '',
     ['search_placeholder']  = 'Rechercher des emotes...',
 
     -- Categories
@@ -18,10 +18,10 @@ RegisterLocale('fr', {
     -- Tabs
     ['tab_all']             = 'Tous',
     ['tab_favorites']       = 'Favoris',
-    ['tab_recent']          = 'Recents',
+    ['tab_recent']          = 'Récents',
 
     -- Actions
-    ['cancel_emote']        = 'Arreter',
+    ['cancel_emote']        = 'Arrêter',
 
     -- Shared Emotes
     ['shared_request']      = 'veut jouer',
@@ -30,7 +30,7 @@ RegisterLocale('fr', {
 
     -- Filters
     ['filter_all']          = 'Tous',
-    ['filter_props']        = 'Avec Props',
+    ['filter_props']        = 'Avec props',
     ['filter_shared']       = 'Partages',
 
     -- Status
@@ -39,15 +39,15 @@ RegisterLocale('fr', {
     ['status_walkstyle']    = 'Style de marche',
 
     -- Empty state
-    ['no_emotes_found']     = 'Aucun emote trouve',
+    ['no_emotes_found']     = 'Aucune emote trouvée',
     ['no_emotes_hint']      = 'Essayez une autre recherche ou videz les filtres',
     ['no_emotes_arrow']     = 'Rechercher en haut',
     ['partner_hint']        = 'Approchez-vous d\'un joueur pour l\'inviter',
     ['wheel_empty_hint']    = 'Emplacement vide',
 
     -- Quick Bind
-    ['quickbind_title']     = 'Acces rapide',
-    ['quickbind_empty']     = 'Glissez un emote ici',
+    ['quickbind_title']     = 'Accès rapide',
+    ['quickbind_empty']     = 'Glissez une emote ici',
 
     -- Emote Wheel
     ['wheel_empty']         = 'Vide',
@@ -69,12 +69,12 @@ RegisterLocale('fr', {
     ['playlist_loop_off']   = 'Boucle désactivée',
 
     -- Buttons
-    ['btn_create']                 = 'Creer',
+    ['btn_create']                 = 'Créer',
     ['btn_cancel']                 = 'Annuler',
-    ['btn_done']                   = 'Termine',
+    ['btn_done']                   = 'Terminé',
     ['btn_import']                 = 'Importer',
-    ['btn_reset']                  = 'Reset',
-    ['btn_play']                   = 'Play',
+    ['btn_reset']                  = 'Réinitialiser',
+    ['btn_play']                   = 'Jouer',
     ['btn_stop']                   = 'Stop',
 
     -- Tabs (extra)
@@ -82,23 +82,23 @@ RegisterLocale('fr', {
 
     -- Tooltips
     ['tooltip_new_list']           = 'Nouvelle liste',
-    ['tooltip_stop_animation']     = 'Arreter animation',
-    ['tooltip_export_favorites']   = 'Exporter favoris',
-    ['tooltip_import_favorites']   = 'Importer favoris',
-    ['tooltip_preview_start']      = 'Apercu (vous seul)',
-    ['tooltip_preview_stop']       = 'Arreter apercu',
-    ['tooltip_add_to_playlist']    = 'Ajouter a la playlist',
-    ['tooltip_add_to_list']        = 'Ajouter a une liste',
+    ['tooltip_stop_animation']     = 'Arrêter l’animation',
+    ['tooltip_export_favorites']   = 'Exporter les favoris',
+    ['tooltip_import_favorites']   = 'Importer les favoris',
+    ['tooltip_preview_start']      = 'Aperçu (vous seul)',
+    ['tooltip_preview_stop']       = 'Arrêter l’aperçu',
+    ['tooltip_add_to_playlist']    = 'Ajouter à la playlist',
+    ['tooltip_add_to_list']        = 'Ajouter à une liste',
     ['tooltip_list_delete']        = 'Clic droit pour supprimer',
     ['tooltip_wheel_remove']       = 'Clic pour retirer',
-    ['tooltip_wheel_occupied']     = 'Occupe : %s',
+    ['tooltip_wheel_occupied']     = 'Occupé : %s',
     ['tooltip_wheel_assign']       = 'Assigner au slot %s',
     ['tooltip_remove_from_list']   = 'Retirer de "%s"',
-    ['tooltip_add_to_named_list']  = 'Ajouter a "%s"',
+    ['tooltip_add_to_named_list']  = 'Ajouter à "%s"',
     ['tooltip_place_in_world']     = 'Placer dans le monde',
 
     -- Placement overlay
-    ['placement_title']            = 'Placer l\'emote',
+    ['placement_title']            = 'Placer l’emote',
     ['placement_position']         = 'Position',
     ['placement_rotate']           = 'Rotation',
     ['placement_height']           = 'Hauteur',
@@ -106,7 +106,7 @@ RegisterLocale('fr', {
     ['placement_cancel']           = 'Annuler',
 
     -- Preview mode indicator
-    ['preview_mode']               = 'Mode Apercu',
+    ['preview_mode']               = 'Mode aperçu',
 
     -- Open Join pill
     ['openjoin_label']             = 'Rejoindre',
@@ -114,10 +114,10 @@ RegisterLocale('fr', {
     -- What's That Emote bubble
     ['whatsthat_try']              = 'Essayer',
 
-    -- Nearby section (Shared Emotes 2.0)
-    ['nearby_title']               = 'A proximite',
+    -- Nearby section
+    ['nearby_title']               = 'À proximité',
     ['nearby_hint']                = 'tente un duo',
-    ['nearby_more']                = 'Voir toutes les emotes partagees',
+    ['nearby_more']                = 'Voir toutes les emotes partagées',
 
     -- Modals
     ['modal_new_list']             = 'Nouvelle liste',
@@ -125,29 +125,29 @@ RegisterLocale('fr', {
     ['modal_export_title']         = 'Exporter les favoris',
     ['modal_import_title']         = 'Importer les favoris',
     ['modal_export_desc']          = 'Copiez le JSON ci-dessous pour sauvegarder vos favoris.',
-    ['modal_import_desc']          = 'Collez un JSON de favoris exporte precedemment.',
+    ['modal_import_desc']          = 'Collez un JSON de favoris exporté précédemment.',
     ['modal_import_placeholder']   = 'Collez le JSON ici...',
 
     -- Banners
-    ['banner_walk_active']         = 'Demarche active :',
+    ['banner_walk_active']         = 'Démarche active :',
     ['banner_expression_active']   = 'Expression active :',
-    ['banner_default']             = 'Defaut',
+    ['banner_default']             = 'Défaut',
 
     -- Drawers
     ['drawer_textures']            = 'Textures',
-    ['drawer_custom_lists']        = 'Listes custom',
-    ['drawer_quick_bind']          = 'Quick Bind',
+    ['drawer_custom_lists']        = 'Listes perso',
+    ['drawer_quick_bind']          = 'Accès rapide',
     ['drawer_wheel_slot']          = 'Slot roue',
 
     -- Misc labels
     ['playlist_label']             = 'Playlist',
-    ['partner_title']              = 'Partner Finder',
+    ['partner_title']              = 'Recherche de partenaire',
 
     -- Badges
     ['badge_active']               = 'Actif',
     ['badge_sync']                 = 'Sync',
     ['badge_prop']                 = 'Prop',
-    ['badge_dance']                = 'Dance',
+    ['badge_dance']                = 'Danse',
 
     -- Result bar & sort
     ['sort_az']               = 'A-Z',
@@ -166,18 +166,18 @@ RegisterLocale('fr', {
     -- Keys synced from en.lua
     ['quickbind_hint']         = 'Appuyez sur une touche du pavé numérique en jeu',
     ['trending_kicker']        = 'Tendance cette semaine',
-    ['trending_sub']           = '%s · %s lectures cette semaine',
+    ['trending_sub']           = '%s · %s utilisations cette semaine',
     ['drawer_quick_bind_hint'] = 'Touche pavé num.',
     ['drawer_wheel_slot_hint'] = 'Menu radial',
     ['drawer_bind_key']        = 'NUM %s',
     ['variant_count']          = '%s variantes',
 
     -- Toasts
-    ['toast_walk_reset']           = 'Demarche reinitialisee',
-    ['toast_expression_reset']     = 'Expression reinitialisee',
-    ['toast_emote_restricted']     = 'Emote reservee a certains jobs',
-    ['toast_wheel_assigned']       = 'Assigne %s a NUM%s',
-    ['toast_list_deleted']         = 'Liste "%s" supprimee',
-    ['toast_list_already_in']      = 'Deja dans "%s"',
-    ['toast_list_added']           = 'Ajoute a "%s"',
+    ['toast_walk_reset']           = 'Démarche réinitialisée',
+    ['toast_expression_reset']     = 'Expression réinitialisée',
+    ['toast_emote_restricted']     = 'Emote réservée à certains jobs',
+    ['toast_wheel_assigned']       = '%s assigné à NUM%s',
+    ['toast_list_deleted']         = 'Liste "%s" supprimée',
+    ['toast_list_already_in']      = 'Déjà dans "%s"',
+    ['toast_list_added']           = 'Ajouté à "%s"',
 })

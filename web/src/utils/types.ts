@@ -61,6 +61,7 @@ export interface EcosystemStatus {
 export interface MenuConfig {
   layout?: 'default' | 'cinematic' // the new layout switcher
   position: 'left' | 'right'
+  brand?: string
   watermark: boolean
   rememberState?: boolean
   debug?: boolean

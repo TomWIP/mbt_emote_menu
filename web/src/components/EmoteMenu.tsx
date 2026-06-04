@@ -928,10 +928,10 @@ export function EmoteMenu({
           onDoubleClick={handleHeaderDoubleClick}
         >
           <div className="mbt-header__left">
-            {config.watermark && <span className="mbt-logo">MBT</span>}
-            <span className="mbt-header__title">
-              {t.menu_title || "Emote Menu"}
-            </span>
+            {config.watermark && <span className="mbt-logo">{config.brand || "MBT"}</span>}
+            {t.menu_title && t.menu_title.trim().length > 0 && (
+              <span className="mbt-header__title">{t.menu_title}</span>
+            )}
           </div>
           <div className="mbt-header__actions">
             <button

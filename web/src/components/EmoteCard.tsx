@@ -41,6 +41,16 @@ export const EmoteCard = memo(function EmoteCard({ emote, isFavorite, isFocused,
   const [drawerType, setDrawerType] = useState<'none' | 'variants' | 'actions' | 'lists'>('none')
   const rafRef = useRef<number>(0)
   const categoryClass = `mbt-card--cat-${categorySlug(emote.category)}`
+  const categoryLabelMap: Record<string, string> = {
+    Emotes: t.cat_emotes || 'Emotes',
+    PropEmotes: t.cat_props || 'Props',
+    Dances: t.cat_dances || 'Dances',
+    Shared: t.cat_shared || 'Shared',
+    Expressions: t.cat_expressions || 'Expressions',
+    Walks: t.cat_walks || 'Walks',
+    AnimalEmotes: t.cat_animals || 'Animals',
+    Emojis: t.cat_emojis || 'Emojis',
+  }
 
   // Cancel pending RAF on unmount to prevent memory leaks
   useEffect(() => {
@@ -152,10 +162,10 @@ export const EmoteCard = memo(function EmoteCard({ emote, isFavorite, isFocused,
           <span className="mbt-card__disc">
             <EmoteSilhouette emote={emote} size={23} />
           </span>
-          <span className="mbt-card__text">
-            <span className="mbt-card__label">{emote.label}</span>
+            <span className="mbt-card__text">
+              <span className="mbt-card__label">{emote.label}</span>
             <span className="mbt-card__category mbt-card__sub">
-              <span className="mbt-card__cmd" title={emote.name}>{emote.name}</span>
+              <span className="mbt-card__cmd" title={`ID: ${emote.name}`}>{categoryLabelMap[emote.category] || emote.category}</span>
               {categoryBadge()}
               {hasVariants && (
                 <span
